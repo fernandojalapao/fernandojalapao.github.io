@@ -23,9 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v13 --pattern site16.zip --dir .
+          gh release download v14 --pattern site17.zip --dir .
           mkdir -p extracted _site
-          unzip -q -o site16.zip -d extracted
+          unzip -q -o site17.zip -d extracted
           index=$(find extracted -maxdepth 5 -iname index.html | awk '{print length, $0}' | sort -n | cut -d' ' -f2- | head -n 1)
           echo "index: $index"
           test -n "$index"
